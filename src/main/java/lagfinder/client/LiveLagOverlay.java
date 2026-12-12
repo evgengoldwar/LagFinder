@@ -73,8 +73,12 @@ public final class LiveLagOverlay {
 
     public void accept(LiveLagPackets.Batch batch) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (!Config.showLiveLag || !subscribed || !ClientScanner.INSTANCE.liveLagAvailable()
-            || world == null || world != mc.theWorld || mc.thePlayer == null || batch.id != subscription
+        if (!Config.showLiveLag || !subscribed
+            || !ClientScanner.INSTANCE.liveLagAvailable()
+            || world == null
+            || world != mc.theWorld
+            || mc.thePlayer == null
+            || batch.id != subscription
             || world.provider.dimensionId != batch.dimension) {
             return;
         }
@@ -89,9 +93,10 @@ public final class LiveLagOverlay {
             marks.remove(key);
             marks.put(key, expires);
             if (marks.size() > MAX_MARKS) {
-                marks.remove(marks.keySet()
-                    .iterator()
-                    .next());
+                marks.remove(
+                    marks.keySet()
+                        .iterator()
+                        .next());
             }
         }
     }
@@ -104,8 +109,11 @@ public final class LiveLagOverlay {
         }
         double radiusSquared = Config.worldMsRadius * Config.worldMsRadius;
         long now = System.nanoTime();
-        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LINE_BIT | GL11.GL_DEPTH_BUFFER_BIT
-            | GL11.GL_CURRENT_BIT);
+        GL11.glPushAttrib(
+            GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT
+                | GL11.GL_LINE_BIT
+                | GL11.GL_DEPTH_BUFFER_BIT
+                | GL11.GL_CURRENT_BIT);
         GL11.glPushMatrix();
         try {
             GL11.glTranslated(-RenderManager.renderPosX, -RenderManager.renderPosY, -RenderManager.renderPosZ);
@@ -135,7 +143,8 @@ public final class LiveLagOverlay {
                     box = new double[] { x - 0.02, y - 0.02, z - 0.02, x + 1.02, y + 1.02, z + 1.02 };
                 } else {
                     Entity entity = world.getEntityByID((Integer) key);
-                    if (entity == null || entity == mc.thePlayer || entity.isDead
+                    if (entity == null || entity == mc.thePlayer
+                        || entity.isDead
                         || mc.thePlayer.getDistanceSqToEntity(entity) > radiusSquared) {
                         continue;
                     }

@@ -271,8 +271,8 @@ public final class Highlighter {
         double halfZ = Math.max(0.3, (bb.maxZ - bb.minZ) / 2) + 0.1;
         double midX = px + (bb.minX + bb.maxX) / 2 - entity.posX, midZ = pz + (bb.minZ + bb.maxZ) / 2 - entity.posZ;
         double bottom = py + bb.minY - entity.posY - 0.05, top = py + bb.maxY - entity.posY + 0.1;
-        return new double[] { midX - halfX, bottom, midZ - halfZ, midX + halfX,
-            Math.max(top, bottom + 0.6), midZ + halfZ };
+        return new double[] { midX - halfX, bottom, midZ - halfZ, midX + halfX, Math.max(top, bottom + 0.6),
+            midZ + halfZ };
     }
 
     /** The nearest highlight in this world the look goes through, the player standing outside it, or null. */

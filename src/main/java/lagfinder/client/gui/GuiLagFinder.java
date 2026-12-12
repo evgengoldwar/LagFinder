@@ -428,8 +428,8 @@ public class GuiLagFinder extends GuiWindow {
         }
         openButton.enabled = !active && scanner.report() != null;
         openButton.active = openButton.enabled && scanner.hasUnseenReport();
-        liveLagButton.displayString =
-            I18n.format(Config.showLiveLag ? "lagfinder.gui.hide_live_lag" : "lagfinder.gui.show_live_lag");
+        liveLagButton.displayString = I18n
+            .format(Config.showLiveLag ? "lagfinder.gui.hide_live_lag" : "lagfinder.gui.show_live_lag");
     }
 
     private boolean canStart() {

@@ -74,12 +74,15 @@ public final class LiveLagTracker {
                     watches.remove(player);
                 }
             });
-            watches.entrySet().removeIf(entry -> tick - entry.getValue().expires >= 0
-                || !ServerScanner.isOnline(entry.getKey()) || !ServerScanner.canScan(entry.getKey()));
+            watches.entrySet()
+                .removeIf(
+                    entry -> tick - entry.getValue().expires >= 0 || !ServerScanner.isOnline(entry.getKey())
+                        || !ServerScanner.canScan(entry.getKey()));
             recordingThread = watches.isEmpty() ? null : Thread.currentThread();
         } else {
             recordingThread = null;
-            Iterator<Map.Entry<EntityPlayerMP, Watch>> entries = watches.entrySet().iterator();
+            Iterator<Map.Entry<EntityPlayerMP, Watch>> entries = watches.entrySet()
+                .iterator();
             while (entries.hasNext()) {
                 Map.Entry<EntityPlayerMP, Watch> entry = entries.next();
                 EntityPlayerMP player = entry.getKey();
@@ -135,8 +138,8 @@ public final class LiveLagTracker {
 
     private static boolean contains(List<LiveLagPackets.Hit> hits, int x, int y, int z, int entityId) {
         for (LiveLagPackets.Hit hit : hits) {
-            if (hit.entityId == entityId && (entityId != LiveLagPackets.BLOCK
-                || (hit.x == x && hit.y == y && hit.z == z))) {
+            if (hit.entityId == entityId
+                && (entityId != LiveLagPackets.BLOCK || (hit.x == x && hit.y == y && hit.z == z))) {
                 return true;
             }
         }

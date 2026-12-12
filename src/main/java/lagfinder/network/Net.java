@@ -53,7 +53,11 @@ public final class Net {
         channel.registerMessage(ArchiveRequest.Handler.class, ArchiveRequest.class, 6, Side.SERVER);
         channel.registerMessage(ArchiveCatalog.Handler.class, ArchiveCatalog.class, 7, Side.CLIENT);
         channel.registerMessage(ArchivePart.Handler.class, ArchivePart.class, 8, Side.CLIENT);
-        channel.registerMessage(LiveLagPackets.Subscription.Handler.class, LiveLagPackets.Subscription.class, 9, Side.SERVER);
+        channel.registerMessage(
+            LiveLagPackets.Subscription.Handler.class,
+            LiveLagPackets.Subscription.class,
+            9,
+            Side.SERVER);
         channel.registerMessage(LiveLagPackets.Batch.Handler.class, LiveLagPackets.Batch.class, 10, Side.CLIENT);
     }
 

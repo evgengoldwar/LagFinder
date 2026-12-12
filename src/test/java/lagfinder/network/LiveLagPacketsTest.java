@@ -17,7 +17,8 @@ public class LiveLagPacketsTest {
         LiveLagPackets.Batch sent = new LiveLagPackets.Batch(
             7,
             -1,
-            Arrays.asList(new LiveLagPackets.Hit(-32, 65, -12, LiveLagPackets.BLOCK),
+            Arrays.asList(
+                new LiveLagPackets.Hit(-32, 65, -12, LiveLagPackets.BLOCK),
                 new LiveLagPackets.Hit(20, 63, -9, 42)));
         ByteBuf data = Unpooled.buffer();
         try {
@@ -43,13 +44,19 @@ public class LiveLagPacketsTest {
         ByteBuf data = Unpooled.buffer();
         try {
             LiveLagPackets.Batch received = new LiveLagPackets.Batch();
-            data.writeInt(7).writeInt(0).writeByte(1).writeInt(20);
+            data.writeInt(7)
+                .writeInt(0)
+                .writeByte(1)
+                .writeInt(20);
             received.fromBytes(data);
             assertTrue(received.hits.isEmpty());
 
             data.clear();
             int count = LiveLagPackets.MAX_HITS + 1;
-            data.writeInt(7).writeInt(0).writeByte(count).writeZero(count * 16);
+            data.writeInt(7)
+                .writeInt(0)
+                .writeByte(count)
+                .writeZero(count * 16);
             received.fromBytes(data);
             assertTrue(received.hits.isEmpty());
         } finally {
